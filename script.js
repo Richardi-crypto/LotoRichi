@@ -920,26 +920,45 @@ const inputNumero = document.getElementById('buscarNumero');
 // INICIO ÚNICO: FECHAS, MÉTRICAS Y ESCUCHA DE VENTAS
 // ===============================================
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Bloqueo de fechas (Calendario)
+    // 1. Bloqueo de fechas (Calendario) - SOLO SI EXISTE EL INPUT
     const inputFecha = document.getElementById("fechaSorteoAdmin");
     if (inputFecha) {
         const hoy = new Date().toISOString().split('T')[0];
         inputFecha.setAttribute('min', hoy);
     }
 
-    // 2. Carga inicial de datos del Dashboard
-    actualizarMetricas();
-    renderizarNumeros();
-    mostrarHistorial();
+    // 2. Carga inicial de datos (SOLO SI LAS FUNCIONES EXISTEN EN ESTA PÁGINA)
+    
+    // Si la función existe, actualiza métricas (Solo en Admin)
+    if (typeof actualizarMetricas === 'function') {
+        actualizarMetricas();
+    }
+
+    // ESTA LÍNEA ES LA QUE MUESTRA TUS NÚMEROS (Funciona en ambos si existe el contenedor)
+    if (document.getElementById('contenedorNumeros')) {
+        renderizarNumeros();
+    }
+
+    // Si la función existe, muestra el historial (Solo en Admin)
+    if (typeof mostrarHistorial === 'function') {
+        mostrarHistorial();
+    }
 
     // 3. Listener para ventas en tiempo real (El aviso verde)
     window.addEventListener('storage', (e) => {
         if (e.key === 'lotorichi_nueva_venta') {
             const nombreDelComprador = e.newValue;
             if (nombreDelComprador) {
-                notificarVenta(nombreDelComprador);
-                actualizarMetricas();
-                mostrarHistorial();
+                // Solo notifica si la función de aviso verde existe
+                if (typeof notificarVenta === 'function') {
+                    notificarVenta(nombreDelComprador);
+                }
+                if (typeof actualizarMetricas === 'function') {
+                    actualizarMetricas();
+                }
+                if (typeof mostrarHistorial === 'function') {
+                    mostrarHistorial();
+                }
             }
         }
     });
