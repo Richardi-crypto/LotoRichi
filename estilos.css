@@ -1,0 +1,798 @@
+/* 1. VARIABLES (Nuevos colores) */
+:root {
+    --fondo-base: #F4F7FE;
+    --blanco-card: #FFFFFF;
+    --purpura-vibrante: #7B39FD;
+    --turquesa-suave: #45E3D0;
+    --texto-titulo: #1B2559;
+    --texto-cuerpo: #A3AED0;
+    --shadow-soft: 0px 10px 20px rgba(123, 57, 253, 0.05);
+}
+
+/* 2. CONFIGURACIÓN GLOBAL */
+* {
+    box-sizing: border-box;
+    max-width: 100%; /* Esta es la línea mágica para el celular */
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: var(--fondo-base);
+    font-family: 'Montserrat', sans-serif; /* Cambiada de Orbitron a Montserrat */
+    color: var(--texto-titulo);
+}
+
+/* 3. NUEVOS ESTILOS DE TARJETAS (Dashboard) */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.card-admin {
+    background: var(--blanco-card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-admin .label {
+    color: var(--texto-cuerpo);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+}
+
+.card-admin .value {
+    color: var(--texto-titulo);
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: block;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   2. CUADROS DE TEXTO (INPUTS)
+   ========================================= */
+input, input[type="date"] {
+    width: 100%;
+    max-width: 280px;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ddd !important;
+    background: #ffffff !important;
+    color: #333 !important;
+    text-align: left; /* Ahora el texto empieza a la izquierda */
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #6600FF !important;
+    box-shadow: 0 0 10px rgba(102, 0, 255, 0.1);
+    outline: none;
+}
+
+/* =========================================
+   3. MÉTRICAS (LILA CON BLANCO)
+   ========================================= */
+.panel-metricas, .dashboard-admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metrica, .card-metrica {
+    background: #6600FF !important;
+    color: white !important;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(102, 0, 255, 0.2);
+}
+
+.metrica p, .card-metrica p {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+    color: #ffffff !important;
+}
+
+/* =========================================
+   4. BOTONES (LILA Y NARANJA)
+   ========================================= */
+
+/* Botones Generales de Acción (Lila) */
+button, #crearSorteo, #sortear, #verRegistros {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    background-color: #6600FF !important;
+    color: white !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #5500D6 !important;
+    transform: scale(1.02);
+}
+
+/* Botón Nuevo Sorteo (Naranja) */
+#nuevoSorteo, .btn-nuevo, .btn-nuevo-sorteo {
+    background: #FF7A00 !important;
+    color: white !important;
+    margin-top: 15px;
+}
+
+#nuevoSorteo:hover, .btn-nuevo:hover {
+    background: #E66E00 !important;
+}
+
+button:disabled {
+    background-color: #ccc !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* --- TABLA DE COMPRADORES (TU ESTRUCTURA ORIGINAL) --- */
+.lista-compradores {
+    margin-top: 20px;
+    background: #4a5568; /* Color gris oscuro del botón */
+    color: #ffffff; 
+    padding: 15px;
+    border-radius: 10px;
+    max-height: 400px; 
+    overflow-y: auto; 
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.tabla-compradores { 
+    width: 100%; 
+    border-collapse: collapse; 
+    color: #ffffff; 
+}
+
+.tabla-compradores th { 
+    background: rgba(0, 0, 0, 0.2); 
+    color: #ffffff; 
+    padding: 12px; 
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.tabla-compradores td { 
+    padding: 10px; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
+    text-align: center; 
+    font-size: 14px;
+}
+
+.tabla-compradores tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* =========================================
+   6. REORGANIZACIÓN DEL LAYOUT (3 COLUMNAS)
+   ========================================= */
+.admin-layout {
+    display: grid;
+    /* Columna 1: Historial | Columna 2: Gestión | Columna 3: Tanque */
+    grid-template-columns: 1fr 1.2fr 1fr; 
+    gap: 30px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+/* Columna Izquierda */
+#historialSorteos {
+    max-height: 500px;
+    overflow-y: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Columna Derecha (Contenedor del Tanque) */
+.columna-tanque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* =========================================
+   7. EL TANQUE 3D (ESTILO FINAL)
+   ========================================= */
+.contenedor-3d {
+    width: 140px; 
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+}
+
+.tapa-superior {
+    height: 25px;
+    background: #344454;
+    border-radius: 8px 8px 0 0;
+}
+
+.cuerpo-tanque {
+    flex-grow: 1;
+    background: rgba(226, 232, 240, 0.8);
+    border-left: 2px solid #cbd5e1;
+    border-right: 12px solid #94a3b8; 
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.liquido {
+    width: 100%;
+    height: 0%; 
+    background: linear-gradient(to right, #FF0000, #CC0000);
+    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    border-top: 2px solid #b30000;
+}
+
+.base-tanque {
+    height: 65px;
+    background: #ffffff;
+    border: 4px solid #344454;
+    border-bottom: 12px solid #344454;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 0 8px 8px;
+}
+
+#porcentajeTexto {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FF0000;
+}
+
+/* =========================================
+   8. EXTRAS Y PANTALLA GANADOR
+   ========================================= */
+.oculto { display: none !important; }
+
+.pantalla-ganador {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(102, 0, 255, 0.95);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    z-index: 9999; text-align: center; color: white;
+}
+
+/* Centrar botones y ajustar fuente */
+.botones-verticales {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.botones-verticales button {
+    width: 90%; /* Un poco más angostos para que se vean centrados */
+    font-size: 1.1rem !important; /* Crece la fuente un punto */
+    margin: 0 !important;
+}
+
+.input-admin {
+    text-transform: uppercase; /* Visualmente todo en mayúsculas */
+}
+
+/* --- MEJORA PUNTO 2: ALINEACIÓN DE GESTIÓN --- */
+.formulario-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.fila-control {
+    display: flex;
+    justify-content: space-between; /* Etiqueta a la izquierda, campo a la derecha */
+    align-items: center;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 8px;
+}
+
+.fila-control label {
+    flex: 1.2; 
+    font-size: 16px; /* Antes era 12px aprox. Ahora es un tamaño estándar muy legible */
+    font-weight: 700;
+    color: #4A5568; 
+    text-transform: uppercase; 
+    text-align: left; 
+}
+
+.fila-control .input-admin {
+    flex: 1; 
+    max-width: 180px; /* Subí un poco el ancho (de 160 a 180) para que quepan los números más grandes */
+    margin: 0 !important;
+    text-align: right; 
+    padding: 12px; /* Más espacio interno para que el cuadro no se vea apretado */
+    font-size: 18px; /* El número ahora se verá grande y claro, estilo profesional */
+}
+
+.botones-superiores, .botones-inferiores {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.botones-superiores button, .botones-inferiores button {
+    width: 100% !important;
+    font-size: 1.1rem !important; /* Fuente más grande solicitada */
+    margin: 0 !important;
+}
+
+/* 1. TODAS LAS TARJETAS Y BLOQUES DE GESTIÓN VUELVEN A SER BLANCOS */
+.card-admin, .seccion-gestion {
+    background: #ffffff !important;
+}
+
+/* 2. SOLO LA TARJETA DEL PREMIO (LA SEXTA EN EL ORDEN TOTAL) CAMBIA A LILA */
+.card-admin:nth-child(6) {
+    background: #7B39FD !important; /* Lila Púrpura */
+    box-shadow: 0px 10px 25px rgba(123, 57, 253, 0.3) !important;
+}
+
+/* 3. COLORES DE TEXTO PARA LA TARJETA LILA (LA SEXTA) */
+.card-admin:nth-child(6) .label,
+.card-admin:nth-child(6) .value {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+/* 4. ASEGURAMOS QUE LAS DEMÁS TARJETAS TENGAN LETRAS LILAS SOBRE FONDO BLANCO */
+.card-admin:not(:nth-child(6)) .label, 
+.card-admin:not(:nth-child(6)) .value {
+    color: #7B39FD !important;
+}
+
+/* Color lila para el título del sorteo en el historial */
+.historial-item h4 {
+    color: var(--purpura-vibrante) !important;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Fecha y hora: 1 punto más grande y color oscuro */
+.historial-item .fecha-hora {
+    font-size: 0.9rem !important; /* Aumenta un punto */
+    color: #333333 !important; /* Gris oscuro para legibilidad */
+    font-weight: 500;
+}
+
+/* === NUEVO GRÁFICO SEMICÍRCULO ANCHO === */
+.contenedor-progreso-semicirculo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.semicirculo {
+    position: relative;
+    width: 220px;
+    height: 110px;
+    overflow: hidden;
+}
+
+/* El fondo (Verde WhatsApp) - Ahora es la banda ancha */
+.semicirculo-fondo {
+    position: absolute;
+    top: 0; left: 0;
+    width: 220px; height: 220px;
+    border: 35px solid #25D366; /* ANCHO DE BANDA y VERDE WHATSAPP */
+    border-radius: 50%;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+    transform: rotate(45deg);
+    box-sizing: border-box;
+}
+
+/* El progreso (Lila) - También con banda ancha */
+.semicirculo-progreso {
+    position: absolute;
+    top: 0; left: 0;
+    width: 220px; height: 220px;
+    border: 35px solid #7B39FD; /* ANCHO DE BANDA y LILA */
+    border-radius: 50%;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
+    box-sizing: border-box;
+    transform-origin: center center;
+    transform: rotate(45deg); /* Se moverá con JS */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.semicirculo-centro {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.semicirculo-centro .porcentaje {
+    font-size: 2.8rem; /* Tamaño de la imagen */
+    font-weight: 800;
+    color: #1a1a1a;
+    font-family: sans-serif;
+}
+
+/* =========================================
+   ESTILOS PERSONALIZADOS: MEGA OFERTA (AZUL Y NARANJA)
+   ========================================= */
+
+/* Fondo general de la página de usuario */
+body {
+    background: radial-gradient(circle at center, #0033cc 0%, #001a66 100%) !important;
+    background-attachment: fixed !important;
+}
+
+
+
+/* El cuadro donde sale "Consultando Premio" */
+#detallesSorteo {
+    background-color: #FFFFFF !important; 
+    background: #FFFFFF !important;
+    border: 5px solid #FFCC00 !important; /* Borde amarillo grueso */
+    border-radius: 35px !important;
+    padding: 30px !important;
+    display: block !important;
+    visibility: visible !important;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4) !important;
+}
+
+#userPremio {
+    color: #FF6600 !important; /* Naranja fuerte para el premio */
+    font-size: 2.5rem !important;
+    text-shadow: none !important;
+}
+
+/* Botón de COMPRAR AHORA inferior */
+#barraResumen button {
+    background: #ff9900 !important;
+    color: white !important;
+    border-radius: 50px !important;
+    font-size: 1.2rem !important;
+    box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4) !important;
+}
+
+/* Animación para resaltar */
+@keyframes pulsar {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- CORRECCIÓN EXACTA DE LA TARJETA DE PREMIO --- */
+.tarjeta-premio-vip {
+    text-align: center;
+    margin: 30px auto;
+    max-width: 750px;
+    
+    /* FONDO BLANCO Y BORDE AMARILLO */
+    background-color: #FFFFFF !important; 
+    border: 4px solid #FFCC00 !important; 
+    
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TEXTO DEL PREMIO EN NARANJA */
+#userPremio {
+    color: #FF7A00 !important; 
+    margin: 0 0 15px 0;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    font-weight: 900;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* LÍNEA DE FECHA Y COSTO EN AZUL */
+.detalles-linea {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+#userFecha, #userCosto {
+    color: #1B2559 !important; /* Azul oscuro como pediste */
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   ESTILO FINAL CONSOLIDADO: 
+   TARJETA BLANCA + BOLAS 3D (CORREGIDO)
+   ========================================= */
+
+/* 1. LA TARJETA DEL PREMIO (Rectángulo Blanco con Borde Amarillo) */
+#detallesSorteo, .tarjeta-premio-vip {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: 5px solid #FFCC00 !important; /* Amarillo fuerte de la imagen */
+    border-radius: 35px !important;
+    max-width: 750px;
+    margin: 35px auto !important;
+    padding: 30px !important;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4) !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* 2. TEXTOS DENTRO DE LA TARJETA BLANCA */
+#userPremio {
+    color: #FF7A00 !important;
+    font-weight: 900 !important;
+    font-size: 2.2rem !important;
+    margin-bottom: 15px !important;
+    text-transform: uppercase;
+    font-family: 'Arial Black', sans-serif;
+}
+
+/* Contenedor para alinear fecha y costo uno al lado del otro */
+.detalles-linea {
+    display: flex !important;
+    justify-content: center !important; /* Los centra en la tarjeta */
+    gap: 20px !important; /* Espacio entre fecha y costo */
+    flex-wrap: wrap; /* Si el celular es muy pequeño, uno bajará debajo del otro para no romperse */
+}
+
+#userFecha, #userCosto {
+    color: #444444 !important; /* Un gris oscuro elegante, no tan pesado como el azul */
+    font-weight: 400 !important; /* ESTO QUITA LA NEGRITA */
+    font-size: 1.1rem !important;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; /* Fuente limpia y adaptable */
+    margin: 0 !important;
+    text-shadow: none !important;
+}
+
+/* 3. LAS BOLAS 3D (Efecto esférico real y separadas) */
+.numero {
+    width: 85px !important; /* Tamaño de bola equilibrado */
+    height: 85px !important;
+    display: inline-flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 20px !important; /* MARGEN CORREGIDO: Para que no se choquen */
+    border-radius: 50% !important;
+    font-size: 2rem !important;
+    font-weight: 900 !important;
+    border: none !important;
+    cursor: pointer;
+    /* Gradiente 3D Bola Blanca Realista */
+    background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e0e0e0 50%, #b0b0b0 100%) !important;
+    color: #1B2559 !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 0 -5px 10px rgba(0,0,0,0.2) !important;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.numero:hover {
+    transform: scale(1.1) translateY(-8px) !important;
+}
+
+/* --- ESTADO AL HACER CLIC (Seleccionado - Amarillo Brillante) --- */
+.numero.seleccionado {
+    background: radial-gradient(circle at 35% 35%, #FFF0BD 10%, #FFCC00 45%, #CC9900 70%) !important;
+    color: #000 !important;
+    box-shadow: 0 12px 25px rgba(255, 204, 0, 0.6) !important;
+    transform: scale(1.15) !important;
+}
+
+/* --- ESTADO COMPRA CONFIRMADA (Vendido - Muy Naranja) --- */
+.numero.vendido {
+    /* Naranja intenso con efecto 3D profundo */
+    background: radial-gradient(circle at 35% 35%, #FFB380 5%, #FF6600 50%, #B34700 85%) !important;
+    color: #FFFFFF !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    box-shadow: 0 8px 15px rgba(255, 102, 0, 0.4), inset 0 -4px 10px rgba(0,0,0,0.2) !important;
+    opacity: 1 !important; /* Resalta el naranja sin transparencias */
+}
+
+/* 4. BOTÓN DE COMPRAR AHORA (Ajustado al estilo Naranja) */
+#barraResumen button {
+    background: #FF7A00 !important;
+    color: white !important;
+    border-radius: 50px !important;
+    font-size: 1.3rem !important;
+    font-weight: 900 !important;
+    padding: 12px 35px !important;
+    box-shadow: 0 5px 15px rgba(255, 122, 0, 0.4) !important;
+    border: none !important;
+}
+
+/* --- ANIMACIÓN DE APARICIÓN (REBOTE) --- */
+@keyframes aparecerBolo {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15); /* Crece un poco más */
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1); /* Vuelve a su tamaño normal */
+    }
+}
+
+.numero {
+    /* Añadimos la animación a la clase numero que ya tienes */
+    animation: aparecerBolo 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards !important;
+}
+
+/* Retraso para que no aparezcan todas al mismo tiempo (efecto cascada) */
+.numero:nth-child(2n) { animation-delay: 0.1s; }
+.numero:nth-child(3n) { animation-delay: 0.2s; }
+.numero:nth-child(4n) { animation-delay: 0.3s; }
+
+/* Ventana de Compradores con scroll interno */
+#listaCompradoresContainer {
+    max-height: 400px; /* Altura fija para que no crezca la pantalla */
+    overflow-y: auto;  /* Activa el scroll si hay muchos registros */
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 10px;
+    border: 1px solid #333;
+    scrollbar-width: thin; /* Para navegadores modernos */
+    scrollbar-color: #7B39FD #1a1a1a;
+}
+
+/* Estilo de cada tarjeta de comprador dentro de la ventana */
+.tarjeta-comprador {
+    background: #252525;
+    color: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 5px solid #FF7A00;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.tarjeta-comprador strong {
+    color: #FF7A00;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Personalización del scroll para la lista de registros */
+#listaItemsCompradores::-webkit-scrollbar {
+    width: 6px; /* Más fina y elegante */
+}
+
+#listaItemsCompradores::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+
+#listaItemsCompradores::-webkit-scrollbar-thumb {
+    background: #45E3D0; /* Cambiado a TURQUESA para que combine con tus textos */
+    border-radius: 10px;
+}
+
+/* Opcional: un efecto al pasar el mouse por la barra */
+#listaItemsCompradores::-webkit-scrollbar-thumb:hover {
+    background: #FF7A00; /* Se pone naranja solo cuando la tocas */
+}
+
+/* =========================================
+   AJUSTE BUSCADORES DINÁMICOS (VENTANA NEGRA)
+   ========================================= */
+
+/* Forzamos que los inputs dentro de la ventana de compradores sean blancos */
+#listaCompradoresContainer input {
+    background: #ffffff !important; 
+    color: #1a1a1a !important; /* Texto negro para que se lea bien */
+    border: 1px solid #cccccc !important;
+    margin-bottom: 10px;
+    text-align: left; /* Alineado a la izquierda */
+    padding-left: 15px;
+}
+
+/* Color del texto de ayuda (Placeholder) */
+#listaCompradoresContainer input::placeholder {
+    color: #757575 !important;
+    font-weight: 400;
+}
+
+/* Contenedor para que los dos buscadores salgan en línea (Opcional) */
+.contenedor-busqueda-admin {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   AJUSTES PARA CELULARES (RESPONSIVO)
+   ========================================= */
+@media (max-width: 768px) {
+    body {
+        padding: 10px; /* Menos margen en las esquinas */
+    }
+
+    /* 1. El Layout de 3 columnas pasa a ser 1 sola columna */
+    .admin-layout {
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: 1fr; /* Fuerza una sola columna */
+        gap: 15px;
+    }
+
+    /* 2. Las tarjetas del Dashboard se ajustan */
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 tarjetas por fila en vez de 4 */
+        gap: 10px;
+    }
+
+    /* 3. El Tanque y el Historial ocupan todo el ancho */
+    .columna-tanque, #historialSorteos, .seccion-gestion {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 0 15px 0 !important;
+    }
+
+    /* 4. Ajuste de las Bolas 3D del Usuario */
+    .numero {
+        width: 60px !important; /* Más pequeñas para que quepan más en pantalla */
+        height: 60px !important;
+        margin: 8px !important;
+        font-size: 1.4rem !important;
+    }
+
+    /* 5. La Tarjeta del Premio (Blanca con borde amarillo) */
+    #detallesSorteo, .tarjeta-premio-vip {
+        padding: 15px !important;
+        margin: 10px auto !important;
+        border-radius: 20px !important;
+    }
+
+    #userPremio {
+        font-size: 1.5rem !important; /* Texto más pequeño para que no se corte */
+    }
+
+    .detalles-linea {
+        flex-direction: column; /* Fecha y Costo uno arriba del otro */
+        gap: 5px !important;
+    }
+
+    /* 6. Buscador de Compradores (El que acabamos de arreglar) */
+    #listaCompradoresContainer {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}

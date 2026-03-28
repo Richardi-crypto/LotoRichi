@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOTORICHI - Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+        /* 1. FONDO BLANCO GENERAL */
+        html, body {
+            background: #FFFFFF !important;
+            background-color: #FFFFFF !important;
+            color: #1B2559 !important;
+        }
+
+        /* Textos de la página en oscuro */
+        h1, h2, h3, .label {
+            color: #1B2559 !important;
+        }
+
+        /* 2. PRESERVAR COLORES DE LA VENTANA DE COMPRADORES */
+        #listaCompradoresContainer {
+            background: #1a1a1a !important;
+            color: white !important; /* Forzamos que la base sea blanca */
+            margin: 15px auto !important;
+            border: 1px solid #333 !important;
+        }
+
+        /* Forzamos el Turquesa original (#45E3D0) para Fecha, Hora y Teléfono */
+        #listaCompradoresContainer span[style*="color: rgb(69, 227, 208)"], 
+        #listaCompradoresContainer div[style*="color: rgb(69, 227, 208)"],
+        #listaCompradoresContainer .turquesa-fix {
+            color: #45E3D0 !important;
+        }
+
+        /* Aseguramos que los nombres y números sigan siendo blancos */
+        #listaCompradoresContainer strong, 
+        #listaCompradoresContainer span {
+            color: white; 
+        }
+
+        /* Estilo para los inputs del buscador dentro de la ventana oscura */
+        #listaCompradoresContainer input {
+            background: #252525 !important;
+            color: white !important;
+            border: 1px solid #333 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="text-align: center; margin-top: 30px;">👑 LOTORICHI - Panel Administrador</h1>
+    
+    <h2 id="estadoSorteo" class="estado-activo" style="text-align:center; margin-bottom:30px;">
+        🟢 SORTEO ACTIVO
+    </h2>
+
+    <div class="dashboard-grid">
+        <div class="card-admin">
+            <span class="label">N. Sorteo</span>
+            <span class="value" id="numeroSorteo">0001</span>
+        </div>
+        <div class="card-admin">
+            <span class="label">Recaudado</span>
+            <span class="value" id="totalRecaudado">S/ 0</span>
+        </div>
+        <div class="card-admin">
+            <span class="label">Vendidos</span>
+            <span class="value" id="totalVendidos">0</span>
+        </div>
+        <div class="card-admin">
+            <span class="label">Disponibles</span>
+            <span class="value" id="totalDisponibles">0</span>
+        </div>
+        <div class="card-admin">
+            <span class="label">Total Números</span>
+            <span class="value" id="totalNumeros">0</span>
+        </div>
+        <div class="card-admin" style="background-color: #8e44ad; color: #ffffff !important;">
+            <span class="label" style="color: #ffffff; opacity: 0.9;">Premio</span>
+            <span class="value" id="premioSorteo" style="color: #ffffff; font-weight: bold;">---</span>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <div class="columna-historial">
+            <h3 style="font-size: 14px; margin-bottom: 15px; font-weight: bold;">HISTORIAL SORTEOS</h3>
+            <div id="historialSorteos"></div>
+        </div>
+
+        <div class="card-admin panel-controles">
+            <span class="label" style="text-align: center; display: block; margin-bottom: 20px; font-weight: bold;">GESTIÓN DE SORTEO</span>
+            
+            <div class="botones-superiores">
+                <button id="nuevoSorteo" class="btn-nuevo oculto">INICIAR NUEVO SORTEO</button>
+                <button id="sortear">🎲 REALIZAR SORTEO</button>
+            </div>
+
+            <hr style="opacity: 0.1; margin: 20px 0;">
+
+            <div class="formulario-admin">
+                <div class="fila-control">
+                    <label>FECHA DEL SORTEO</label>
+                    <input type="date" id="fechaSorteoAdmin" class="input-admin">
+                </div>
+
+                <div class="fila-control">
+                    <label>DESCRIPCIÓN DEL PREMIO</label>
+                    <input type="text" id="premio" placeholder="EJ: 5,000.00" class="input-admin" 
+                           oninput="formatearInputMoneda(this); this.value = this.value.toUpperCase();">
+                </div>
+
+                <div class="fila-control">
+                    <label>CANTIDAD DE NÚMEROS</label>
+                    <input type="number" id="cantidadNumeros" placeholder="EJ: 100" class="input-admin">
+                </div>
+
+                <div class="fila-control">
+                    <label>COSTO POR NÚMERO (S/)</label>
+                    <input type="text" id="costo" placeholder="EJ: 5.00" class="input-admin" 
+                           oninput="formatearInputMoneda(this)">
+                </div>
+            </div> 
+
+            <div class="botones-inferiores">
+                <button id="crearSorteo">CREAR SORTEO</button>
+            </div>
+        </div> 
+
+        <div class="columna-tanque"> 
+            <span class="label" style="margin-bottom: 20px; font-weight: bold; text-align: center; display: block;">PROGRESO DE VENTAS</span>
+            
+            <div class="contenedor-progreso-semicirculo">
+                <div class="semicirculo">
+                    <div class="semicirculo-fondo"></div>
+                    <div id="barraProgreso" class="semicirculo-progreso"></div> 
+                    <div class="semicirculo-centro">
+                        <span id="porcentajeTexto" class="porcentaje">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btnVerCompradores" 
+            onclick="toggleCompradores()" 
+            style="width: 100%; max-width: 360px; cursor: pointer;">
+        VER COMPRADORES
+    </button>
+    
+    <div id="listaCompradoresContainer" 
+         class="lista-compradores" 
+         style="display:none; width: 100%; max-width: 360px;">
+    </div>
+
+</div> 
+
+    <div id="pantallaGanador" class="pantalla-ganador oculto">
+        <h1>🎉 GANADOR 🎉</h1>
+        <div id="numeroGanador" style="font-size: 80px; font-weight: bold;"></div>
+        <div id="datosGanador" style="font-size: 24px; margin-bottom: 20px;"></div>
+        <button onclick="cerrarGanador()" style="background: white; color: #7B39FD; border: none; padding: 10px 40px; border-radius: 8px; font-weight: bold; cursor: pointer;">CERRAR</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
